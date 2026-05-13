@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Entreprise = require('../models/Entreprise');
 
-// 1. Ajouter une entreprise (POST)
+// Ajouter une nouvelle entreprise (POST)
 router.post('/add', async (req, res) => {
     try {
         const nouvelleEntreprise = new Entreprise(req.body);
@@ -13,7 +13,7 @@ router.post('/add', async (req, res) => {
     }
 });
 
-// 2. Récupérer toutes les entreprises (GET)
+// Récupérer toutes les entreprises (GET)
 router.get('/all', async (req, res) => {
     try {
         const entreprises = await Entreprise.find().sort({ createdAt: -1 });
